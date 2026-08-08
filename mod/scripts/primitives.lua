@@ -313,12 +313,18 @@ local function action_place(character, action)
       item_name, px, py)
   end
 
+  -- Underground belts and loaders come in pairs: one half is the entrance
+  -- ("input"), the other the exit ("output"). create_entity defaults to
+  -- "input", and rotating a placed one only ever toggles between
+  -- (input, dir) and (output, dir reversed) — so the exit of a southbound run
+  -- is unreachable without saying so at creation time. Accept it as a param.
   local entity = surface.create_entity{
     name      = item_name,
     position  = action.position,
     direction = dir,
     force     = character.force,
     player    = nil,
+    type      = action.type,
   }
 
   if entity then
